@@ -1,3 +1,4 @@
+import re
 import sys
 from abc import ABC, abstractmethod
 from typing import Any
@@ -11,6 +12,24 @@ from scion_sdk.http.client import build_http_client
 from scion_sdk.http.options import HttpClientOptions
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
+
+# Patterns to mask sensitive values in log output
+_SECRET_PATTERNS = [
+    re.compile(r"(Bearer\s+)\S+", re.IGNORECASE),
+    re.compile(r"(api_key[=:\s])\S+", re.IGNORECASE),
+    re.compile(r"(password[=:\s])\S+", re.IGNORECASE),
+    re.compile(r"(token[=:\s])\S+", re.IGNORECASE),
+    re.compile(r"(X-ArchiveBox-API-Key['\"]?\s*[:=]\s*)\S+", re.IGNORECASE),
+]
+
+
+def _sanitize_secrets(text: str) -> str:
+    """Replace sensitive values with '<REDACTED>' in log/error output."""
+    if not isinstance(text, str):
+        return text
+    for pattern in _SECRET_PATTERNS:
+        text = pattern.sub(r"\1<REDACTED>", text)
+    return text
 
 
 class BaseApiClient(ABC):
@@ -36,6 +55,7 @@ class BaseApiClient(ABC):
             )
         )
         self.headers = {"Content-Type": "application/json"}
+        self._request_timeout = 30
 
         self._configure_auth_headers(
             token=token, username=username, password=password, api_key=api_key
@@ -104,6 +124,7 @@ class BaseApiClient(ABC):
             json=body,
             headers=self.headers,
             follow_redirects=follow_redirects,
+            timeout=self._request_timeout,
         )
 
     def _send_form(
@@ -137,6 +158,7 @@ class BaseApiClient(ABC):
             data=data,
             files=parts or None,
             headers=headers,
+            timeout=self._request_timeout,
         )
 
     def close(self) -> None:

@@ -7,7 +7,7 @@ from scion_sdk.exceptions import (
     require_auth,
 )
 
-from archivebox_api.api.api_client_base import BaseApiClient
+from archivebox_api.api.api_client_base import BaseApiClient, _sanitize_secrets
 
 
 class Api(BaseApiClient):
@@ -39,7 +39,9 @@ class Api(BaseApiClient):
                 headers={"Content-Type": "application/json"},
             )
         except ValidationError as e:
-            raise ParameterError(f"Invalid parameters: {e.errors()}") from e
+            raise ParameterError(
+                _sanitize_secrets(f"Invalid parameters: {e.errors()}")
+            ) from e
         return response
 
     def check_api_token(self, token: str) -> httpx.Response:
@@ -62,7 +64,9 @@ class Api(BaseApiClient):
                 headers={"Content-Type": "application/json"},
             )
         except ValidationError as e:
-            raise ParameterError(f"Invalid parameters: {e.errors()}") from e
+            raise ParameterError(
+                _sanitize_secrets(f"Invalid parameters: {e.errors()}")
+            ) from e
         return response
 
     @require_auth
