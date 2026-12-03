@@ -19,15 +19,17 @@ follow ``archivebox:<class>:<externalId>`` and ``node_type`` matches a class the
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -38,16 +40,24 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("archivebox_api.kg")
 
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
 _SOURCE = connector_name("archivebox_api")
 _DOMAIN = "archivebox"
 
-_BINDING = IngestBinding(connector="archivebox-mcp", stream=_DOMAIN)
+_BINDING = CONTRACT.bind("archivebox-mcp", _DOMAIN)
 # sanitize=False: the archived page's own source URL is the product data for a web
 # archive, not incidental PII — the default PersistencePrivacyGuard redacts URL-shaped
 # property values ("[REDACTED_LOCATION]"), which would destroy blob provenance here.
-_BLOB_BINDING = IngestBinding(
-    connector="archivebox-mcp",
-    stream=_DOMAIN,
+_BLOB_BINDING = CONTRACT.bind(
+    "archivebox-mcp",
+    _DOMAIN,
     media_type="AssetOccurrence",
     sanitize=False,
 )
