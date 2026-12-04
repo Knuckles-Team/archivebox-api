@@ -12,11 +12,10 @@ import pytest
 
 from archivebox_api.web_source import ArchiveSession, WebSourceRefused
 
-ID = "CONN-ARCHIVEBOX-API-SDK-CENTRALIZATION-R001"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.spec(f"{ID}.1")
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-SDK-CENTRALIZATION-R001.1")
 def test_package_uses_the_governed_client() -> None:
     sources = {p: p.read_text() for p in (ROOT / "archivebox_api").rglob("*.py")}
     assert not [
@@ -33,7 +32,7 @@ def test_package_uses_the_governed_client() -> None:
     )
 
 
-@pytest.mark.spec(f"{ID}.2")
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-SDK-CENTRALIZATION-R001.2")
 def test_archive_session_takes_trust_from_the_profile() -> None:
     assert "verify" not in {f.name for f in dataclasses.fields(ArchiveSession)}
     session = ArchiveSession("https://archive.example", "u", "p")
@@ -54,7 +53,7 @@ def _login_redirect() -> httpx.Response:
     return httpx.Response(302, headers={"location": "/admin/login/?next=/x"})
 
 
-@pytest.mark.spec(f"{ID}.3")
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-SDK-CENTRALIZATION-R001.3")
 def test_expired_session_refreshes_once() -> None:
     ok = httpx.Response(200, headers={"content-type": "text/plain"}, content=b"hi")
     session = _session([_login_redirect(), ok])
@@ -66,7 +65,7 @@ def test_expired_session_refreshes_once() -> None:
     assert refused.value.reason == "upstream_failed"
 
 
-@pytest.mark.spec(f"{ID}.4")
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-SDK-CENTRALIZATION-R001.4")
 def test_dependencies_come_from_the_sdk() -> None:
     text = (ROOT / "pyproject.toml").read_text()
     assert "requests" not in text.split("[project.optional-dependencies]")[0]
