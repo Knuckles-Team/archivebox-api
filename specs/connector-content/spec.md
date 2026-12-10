@@ -1,5 +1,7 @@
 # CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.knowledge.archivebox-api — archivebox-api
+
 Owner: archivebox-api. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories

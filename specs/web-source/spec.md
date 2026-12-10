@@ -1,5 +1,7 @@
 # CONN-ARCHIVEBOX-API-WEB-SOURCE — Archive pages as the secondary web-source backend
 
+Part: conn.knowledge.archivebox-api — archivebox-api
+
 Owner: archivebox-api. Cross-repo IDs: `SCION-SOURCE-INGEST-R005.40`, `ARBORA-OPS-R067`, `MEDULLA-UNIFIED-DATA-PLANE-R651.7`.
 
 Extends: [SCION-SOURCE-INGEST](https://github.com/Knuckles-Team/scion-sdk/blob/main/specs/SCION-SOURCE-INGEST/spec.md)
