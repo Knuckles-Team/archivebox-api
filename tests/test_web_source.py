@@ -249,3 +249,25 @@ def test_a_queued_add_is_polled_until_its_snapshot_appears(archive: Any) -> None
     with pytest.raises(WebSourceRefused) as refused:
         _source(archive[0], never, timeout_s=5.0).fetch("https://a.example/pdb")
     assert refused.value.reason == "upstream_failed"
+
+
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-WEB-SOURCE-R001.7")
+def test_served_manifest_maps_document_and_chunk() -> None:
+    """The served declaration maps both record types onto the core classes."""
+    from scion_sdk.ingest.live_declaration import load_declaration
+
+    declaration = load_declaration("archivebox_api")
+    assert declaration.connector == "archivebox-mcp"
+    for record_type in ("Document", "Chunk"):
+        mapping = declaration.schema_mappings[record_type]
+        assert mapping.ontology_class == record_type
+
+
+@pytest.mark.spec("CONN-ARCHIVEBOX-API-WEB-SOURCE-R001.9")
+def test_connector_name_is_the_fleet_name() -> None:
+    """The connector files its pack and ingest under the fleet name."""
+    from scion_sdk.connector_identity import connector_name
+    from scion_sdk.ingest.live_declaration import load_declaration
+
+    assert connector_name("archivebox_api") == "archivebox-mcp"
+    assert load_declaration("archivebox_api").connector == "archivebox-mcp"
