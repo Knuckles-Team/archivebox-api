@@ -17,3 +17,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T011 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.1 Class rolls up to the machine class.
 - [ ] T012 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.2 Wiring.
 - [ ] T013 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.3 Hot-path proof: the pack roll-up reaches the core.
+- [ ] T014 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R011.1 Regenerate the client and the served surface from the pinned upstream spec so the 28 measured-unbound operations are served; bound test `tests/test_surface_contracts.py::test_every_upstream_route_is_served` (planned).
