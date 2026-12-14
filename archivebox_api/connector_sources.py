@@ -17,6 +17,14 @@ SOURCES: tuple[Any, ...] = (
         record_type="WebSnapshot",
         id_field="id",
         cursor_field="modified_at",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "url",
+                "contract": "source-citation-link",
+                "role": "anchor",
+            }
+        ],
         page_param="page",
         page_size_param="limit",
         pagination="page",
