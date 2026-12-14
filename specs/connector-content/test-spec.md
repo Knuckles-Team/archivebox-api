@@ -24,7 +24,7 @@ Governing spec: [spec.md](spec.md).
 ## Row test entries
 
 - `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R011.1`: `tests/test_surface_contracts.py::test_every_upstream_route_is_served` (planned; the regenerating change adds the test): the client `(verb, path)` set equals the pinned upstream route-table set, each served listed operation tool carries its contract, link and location, and a second generation pass is byte-identical to the committed surface.
-- `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R012`: `tests/test_link_emission.py::test_a_snapshot_carries_the_normalized_citation_key` (the emitted record carries the anchor edge with the contract, and URL variants fold to one key through the contract's normalizer), `tests/test_link_emission.py::test_an_unusable_url_refuses_one_edge_not_the_run` (a record with an unusable key yields a counted per-edge refusal and the run completes) and `tests/test_link_emission.py::test_the_snapshot_source_declares_the_anchor_edge`.
+- `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R012`: `tests/test_link_emission.py::test_a_snapshot_carries_the_normalized_citation_key` (the emitted record carries the anchor edge with the contract, and URL variants fold to one key through the contract's normalizer), `tests/test_link_emission.py::test_an_unusable_url_refuses_one_edge_not_the_run` (a record with an unusable key yields a counted per-edge refusal and the run completes) and `tests/test_link_emission.py::test_the_snapshot_source_declares_the_anchor_edge`., `tests/test_served_declaration.py::test_the_served_declaration_carries_the_declared_edges`
 
 ## Failure modes
 
