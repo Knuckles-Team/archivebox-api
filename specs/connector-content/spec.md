@@ -113,3 +113,5 @@ The snapshot classes join with the classes other fleet connectors serve through 
 | FR-007 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 | FR-008 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-009 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015; it resolves against pipelines' main when its hosting PR merges).
