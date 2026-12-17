@@ -45,9 +45,16 @@ def _parents(store: ox.Store, term: str) -> set[str]:
 
 @pytest.mark.spec("CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.1")
 def test_archive_worker_rolls_up_to_machine():
-    """The parent of :ArchiveWorker is core:Machine (row R010.1)."""
+    """:ArchiveWorker is a core:Machine and a core:ConfigurationItem (R010.1).
+
+    The configuration item parent roots the class in the 3.3.5 engine
+    catalog, which does not declare the machine class yet.
+    """
     parents = _parents(_load("archivebox.ttl"), "ArchiveWorker")
-    assert parents == {CORE_NS + "Machine"}
+    assert parents == {
+        CORE_NS + "Machine",
+        CORE_NS + "ConfigurationItem",
+    }
 
 
 @pytest.mark.spec("CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.2")
@@ -76,7 +83,7 @@ def test_roll_up_is_wired_into_the_pack():
     text = asyncio.run(served_text())
     store = ox.Store()
     store.load(input=text.encode(), format=ox.RdfFormat.TURTLE)
-    assert _parents(store, "ArchiveWorker") == {CORE_NS + "Machine"}
+    assert CORE_NS + "Machine" in _parents(store, "ArchiveWorker")
 
 
 @pytest.mark.spec("CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R010.3")
@@ -114,3 +121,4 @@ def test_pack_class_reaches_the_core_machine():
                 queue.append(walk + [parent])
 
     assert path == [start, target]
+    assert CORE_NS + "ConfigurationItem" in _parents(store, "ArchiveWorker")

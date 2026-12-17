@@ -34,7 +34,7 @@
 :ArchiveWorker a owl:Class ;
     rdfs:label "Archive Worker" ;
     rdfs:comment "A machine that runs ArchiveBox capture plugins (archivebox_get_machines, archivebox_get_current_machine)." ;
-    rdfs:subClassOf core:Machine .
+    rdfs:subClassOf core:Machine, core:ConfigurationItem .
 
 :CaptureBinary a owl:Class ;
     rdfs:label "Capture Binary" ;
