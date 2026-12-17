@@ -1697,3 +1697,10 @@ ROLES = (
         description="Curates tags, retains or removes archive data with approval, and keeps the archive hosts healthy.",
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "archivebox_ingest_archiveresults": "write",
+    "archivebox_ingest_snapshots": "write",
+}
