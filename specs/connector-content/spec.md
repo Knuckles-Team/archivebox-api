@@ -57,6 +57,9 @@ The `archivebox-mcp` server serves its packaged skills, prompts and ontology to 
 - **FR-007**: Classes roll up to medulla core by subclassing. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007`.
 - **FR-008**: Research archive skill. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008`.
 - **FR-009**: Pack extends only the core ontology. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R009`.
+- **FR-010**: Archive administrator agent. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014`.
+- **FR-011**: Web Archive Operator agent. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015`.
+- **FR-012**: Research Evidence Archivist agent. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016`.
 
 ## Success Criteria
 
@@ -69,6 +72,9 @@ The `archivebox-mcp` server serves its packaged skills, prompts and ontology to 
 - **SC-007**: Classes roll up to medulla core by subclassing holds; its proving test passes. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007`.
 - **SC-008**: Research archive skill holds; its proving test passes. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008`.
 - **SC-009**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R009`.
+- **SC-010**: The prompt `archivebox_archive_administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014`.
+- **SC-011**: The prompt `archivebox_operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015`.
+- **SC-012**: The prompt `archivebox_research_archivist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016`.
 
 ## Assumptions
 
@@ -113,3 +119,6 @@ The snapshot classes join with the classes other fleet connectors serve through 
 | FR-007 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 | FR-008 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-009 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-010 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014` | [plan.md](plan.md) | T-010 | [test-spec.md](test-spec.md) |
+| FR-011 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
+| FR-012 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016` | [plan.md](plan.md) | T-012 | [test-spec.md](test-spec.md) |

@@ -13,6 +13,9 @@ Governing spec: [spec.md](spec.md).
 | T-007 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007` | `tests/test_surface_contracts.py::test_classes_roll_up_by_subclass_and_never_import_core` | The row's acceptance holds. |
 | T-008 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008` | `tests/test_surface_contracts.py::test_research_archive_skill_is_served` | The row's acceptance holds. |
 | T-009 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R009` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-010 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014` | `tests/test_agent_rows.py` | The prompt `archivebox_archive_administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-011 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015` | `tests/test_agent_rows.py` | The prompt `archivebox_operator` has exactly one row and the row names only tools the prompt holds. |
+| T-012 | `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016` | `tests/test_agent_rows.py` | The prompt `archivebox_research_archivist` has exactly one row and the row names only tools the prompt holds. |
 
 ## Machine roll-up proofs
 

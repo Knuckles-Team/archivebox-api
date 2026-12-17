@@ -70,6 +70,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 6. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R006`: SDK content registration serves archivebox_api/ontology/pack.ttl and archivebox_api/prompts/*.json; arbora's onboarding capture reads them.
 7. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R007`: archivebox_api/ontology/archivebox.ttl, mappings/source.yaml, archivebox_api/connector_sources.py.
 8. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R008`: SDK skills provider serves archivebox_api/skills/archivebox-research-archive/SKILL.md as skill://.
+9. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014`: MCP `prompts/list` -> `archivebox_api/prompts/archivebox_archive_administrator.json` served by the SDK from the package.
+10. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015`: MCP `prompts/list` -> `archivebox_api/prompts/archivebox_operator.json` served by the SDK from the package.
+11. `CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016`: MCP `prompts/list` -> `archivebox_api/prompts/archivebox_research_archivist.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
