@@ -1,8 +1,8 @@
 # Configuration, trust, and privacy
 
 This page is the operator contract for `archivebox-api`. Package-specific endpoint,
-authentication, tool-toggle, and model settings remain documented in the
-repository README and the installed command's `--help` output. Runtime values
+authentication, tool-toggle, and model settings are documented below, in
+`.env.example`, and in the installed command's `--help` output. Runtime values
 must be injected by the launcher; they do not belong in source, packaged skill
 content, traces, or generated reports.
 
@@ -19,6 +19,17 @@ Treat those artifacts as a unit during release and deployment. Do not enable a
 skill whose certification or tool-schema fingerprint does not match the
 installed package. Use the compact/intent-oriented tool surface for delegated
 agents; expose verbose per-operation tools only for compatibility or debugging.
+
+## Web-source tools
+
+`web_fetch` and `web_extract` are the shared web-source contract tools, served
+over your ArchiveBox instance. They are on by default; set `WEBTOOL=false` or
+`WEB_SOURCETOOL=false` to remove them.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ARCHIVEBOX_EXTRACT_TIMEOUT_S` | `120` | Seconds `web_extract` waits for a snapshot to complete. |
+| `ARCHIVEBOX_MIN_INTERVAL_S` | `1.0` | Minimum seconds between two web-source requests to the same site. |
 
 ## Runtime values and secrets
 
