@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R017)."""
+"""Every hand-written tool states its effect (CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R018)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R017")
+pytestmark = pytest.mark.spec("CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R018")
 
 PACKAGE = "archivebox_api"
 
