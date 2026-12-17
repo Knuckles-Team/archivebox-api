@@ -23,3 +23,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T017 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R014 Archive administrator agent.
 - [ ] T018 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R015 Web Archive Operator agent.
 - [ ] T019 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R016 Research Evidence Archivist agent.
+- [ ] T020 [US1] CONN-ARCHIVEBOX-API-CONNECTOR-CONTENT-R017 Every hand-written tool states its effect: read, write or destructive.
